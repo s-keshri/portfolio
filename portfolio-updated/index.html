@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230A0E12'/><text x='50' y='66' font-family='monospace' font-size='40' font-weight='700' fill='%2337D6BC' text-anchor='middle'>SK</text></svg>">
+<title>Shivam Keshri — Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E12; --surface:#10161D; --surface-2:#171F27; --border:#212B34;
+    --text:#E9EDF1; --text-mute:#8A97A3; --text-faint:#58636D;
+    --teal:#37D6BC; --amber:#F2A83D; --coral:#FF6B5B;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:'Inter',sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    position:relative; overflow-x:hidden;
+  }
+  .display{font-family:'Space Grotesk',sans-serif}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(to right, #ffffff08 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+ .hero-photo-wrap{
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+  box-shadow: 0 0 0 1px #37D6BC22, 0 20px 60px -20px #000000AA;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 340px;
+}
+.hero-photo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter: grayscale(15%) contrast(1.05) brightness(0.95);
+  display:block;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:48px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo-wrap{display:none}
+}
+
+  nav{
+    position:sticky; top:0; z-index:100; backdrop-filter:blur(10px);
+    background:#0A0E12CC; border-bottom:1px solid var(--border);
+  }
+  .nav-inner{max-width:1080px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+  .nav-logo{font-size:13px;color:var(--text);letter-spacing:.02em;text-decoration:none}
+  .nav-logo span{color:var(--teal)}
+  .nav-links{display:flex;gap:26px;list-style:none;overflow-x:auto}
+  .nav-links a{font-size:13px;color:var(--text-mute);text-decoration:none;letter-spacing:.02em;transition:color .2s;white-space:nowrap}
+  .nav-links a:hover{color:var(--teal)}
+
+  .section{max-width:1080px;margin:0 auto;padding:96px 32px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:18px;height:1px;background:var(--teal);display:inline-block}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:translateY(0)}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+
+  .btn-primary{
+    background:var(--teal);color:#04211C;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+    letter-spacing:.02em;padding:12px 22px;border-radius:8px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;transition:background .2s ease,transform .2s ease;
+  }
+  .btn-primary:hover{background:#4fe6cc;transform:translateY(-1px)}
+  .btn-ghost{
+    border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;
+    padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* Hero */
+  #hero{padding-top:88px;padding-bottom:64px}
+  .hero-name{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:700;margin:22px 0 20px;letter-spacing:-.02em}
+  .hero-bio{font-size:18px;line-height:1.65;color:var(--text-mute);max-width:640px}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+
+  .stats-grid{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .stat-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:border-color .25s,transform .25s}
+  .stat-tile:hover{border-color:#2c3944;transform:translateY(-3px)}
+  .stat-label{font-size:11px;color:var(--text-faint);letter-spacing:.04em;margin-bottom:14px}
+  .stat-row{display:flex;align-items:flex-end;justify-content:space-between}
+  .stat-before{font-size:12px;color:var(--text-faint);text-decoration:line-through;margin-bottom:4px}
+  .stat-after{font-size:26px;font-weight:700;color:var(--teal)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:24px}
+  .about-text{font-size:20px;line-height:1.7;color:var(--text)}
+  .about-card{padding:28px}
+  .about-card h4{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+  .about-card .sub{color:var(--text-mute);font-size:14px;margin-top:4px}
+  .about-card .period{color:var(--text-faint);font-size:12.5px;margin-top:6px}
+  .hr{height:1px;background:var(--border);margin:22px 0}
+  .award-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .award-list li{font-size:13.5px;color:var(--text-mute);line-height:1.5;display:flex;gap:8px}
+  .award-list li span{color:var(--amber)}
+
+  /* Impact */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .section-head h2{font-size:clamp(28px,4vw,38px);font-weight:700}
+  .impact-card{margin-top:28px;padding:8px 28px}
+  .kpi-row{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+  .kpi-row:last-child{border-bottom:none}
+  .kpi-metric{font-size:19px;font-weight:600;color:var(--teal)}
+  .kpi-text{font-size:14.5px;line-height:1.6;color:var(--text-mute)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-mute);border:1px solid var(--border);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:40px;transition:border-color .3s}
+.proj-card:hover{border-color:#2c3944}
+.proj-tag{display:inline-block;margin-bottom:18px;color:var(--amber);border-color:#3a3323}
+.proj-title-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.proj-title{font-size:26px;font-weight:700}
+.proj-sub{color:var(--text-faint);font-size:12.5px}
+.proj-body{display:grid;grid-template-columns:1fr;gap:24px;margin-top:26px}
+.proj-body h5{font-size:11px;letter-spacing:.04em;margin-bottom:8px}
+.proj-body p{font-size:14px;line-height:1.65;color:var(--text-mute)}
+.proj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.proj-links{display:flex;gap:12px;margin-top:22px}
+
+  /* Skills */
+  .skills-block{display:flex;flex-direction:column;gap:28px}
+  .skill-group-title{font-size:12px;color:var(--text-faint);letter-spacing:.04em;margin-bottom:12px}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:9px}
+  .skill-pill{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:7px 13px;border-radius:8px;transition:border-color .2s,color .2s}
+  .skill-pill:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* Contact */
+  .contact-card{padding:56px 40px;text-align:center}
+  .contact-card h2{font-size:clamp(30px,5vw,44px);font-weight:700;margin:20px 0 16px}
+  .contact-card p{color:var(--text-mute);font-size:15.5px;max-width:460px;margin:0 auto 32px}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{display:flex;justify-content:space-between;margin-top:48px;flex-wrap:wrap;gap:12px;max-width:1080px;padding:0 32px 64px;margin-left:auto;margin-right:auto}
+  footer span{font-size:12px;color:var(--text-faint)}
+
+  @media(max-width:640px){
+    .section{padding:64px 20px}
+    .proj-card{padding:24px}
+    .about-grid{grid-template-columns:1fr}
+    .kpi-row{grid-template-columns:1fr;gap:6px}
+    .proj-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">SK<span>/</span>portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero" class="section">
+<div class="hero-grid">
+  <div class="fade in">
+    <p class="eyebrow">business analyst — analytics &amp; automation</p>
+    <h1 class="display hero-name">Shivam Keshri</h1>
+    <p class="hero-bio">I turn messy operational data into business decisions. Business Analyst across e-commerce and travel-tech, working with SQL, Python and Power BI to fix bottlenecks and automate reporting.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:shivam.keshri0408@gmail.com">Get in touch →</a>
+      <a class="btn-ghost" href="#projects">View case studies</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap fade in">
+    <img src="photo.jpeg" alt="Shivam Keshri" />
+  </div>
+</div>
+
+  <div class="stats-grid">
+    <div class="stat-tile fade">
+      <div class="mono stat-label">OCCUPANCY</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">43.51%</div><div class="display stat-after">61.32%</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,26 16.8,22 33.6,17 50.4,12 67.2,8 84,3" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="3" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">WEBSITE BOOKING VALUE</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">1x</div><div class="display stat-after">4.6x</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,27 16.8,20 33.6,14 50.4,9 67.2,5 84,3" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="3" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">DELIVERY TAT (SV ORDERS)</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">5.8 days</div><div class="display stat-after">4.5 days</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,3 21,9 42,15 63,21 84,26" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="26" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">DELIVERY BREACH RATE</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">6.3%</div><div class="display stat-after">3.2%</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,3 21,9 42,15 63,21 84,26" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="26" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="fade">
+    <p class="eyebrow">about</p>
+    <div class="about-grid">
+      <p class="about-text">I sit where business and data meet. At Lenskart, I work on delivery turnaround, dispatch rates and reporting automation. Before that, at ELIVAAS, I worked on occupancy, repeat guests and the Homeowner App.</p>
+      <div class="card about-card">
+        <div class="mono skill-group-title">EDUCATION</div>
+        <h4>National Institute of Technology (NIT), Jaipur</h4>
+        <div class="sub">B.Tech, Electrical Engineering</div>
+        <div class="mono period">Dec '21 — Jun '25</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="section">
+  <div class="fade">
+    <p class="eyebrow">impact log — lenskart</p>
+    <div class="section-head">
+      <h2 class="display">Business Analyst</h2>
+      <span class="mono" style="color:var(--text-faint);font-size:13px">Sep '26 — Present</span>
+    </div>
+  </div>
+
+  <div class="card impact-card fade">
+    <div class="kpi-row">
+      <div class="mono kpi-metric">22.4%</div>
+      <p class="kpi-text">Lower nation-wide delivery TAT for Single Vision eyewear orders, through bottleneck analysis and order fulfilment optimisation.</p>
+      <span class="tag">5.8 → 4.5 days</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">3.2%</div>
+      <p class="kpi-text">Delivery breach rate for Bifocal and Progressive specs, through TAT analysis and delay-pattern identification.</p>
+      <span class="tag">from 6.3%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">98% / 99%</div>
+      <p class="kpi-text">Priority 1 and 2 order dispatch rates, through process-level TAT analysis and prioritising delayed orders.</p>
+      <span class="tag">from 87% / 91%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">15+ reports</div>
+      <p class="kpi-text">Daily and weekly reports automated across email and Slack using Python (Playwright).</p>
+      <span class="tag">~50% less effort</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">5+ dashboards</div>
+      <p class="kpi-text">Python dashboards built and deployed, with Claude AI connected to databases via MCP servers.</p>
+      <span class="tag">MCP</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">4–8 hrs</div>
+      <p class="kpi-text">Saved by building a WhatsApp reporting bot connecting Google Sheets to the WhatsApp API.</p>
+      <span class="tag">per week</span>
+    </div>
+  </div>
+
+<div class="fade" style="margin-top:56px">
+    <p class="eyebrow">impact log — elivaas</p>
+    <div class="section-head">
+      <h2 class="display">Business Analyst</h2>
+      <span class="mono" style="color:var(--text-faint);font-size:13px">Aug '25 — Sep '26</span>
+    </div>
+  </div>
+
+  <div class="card impact-card fade">
+    <div class="kpi-row">
+      <div class="mono kpi-metric">61.32% / 78.45%</div>
+<p class="kpi-text">Occupancy in Maharashtra (43.51% → 61.32%) and South India (58.41% → 78.45%) via location-level analysis and pricing interventions with the Pricing team.</p>
+<span class="tag">+17.8pp / +20.0pp</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">4.6x</div>
+      <p class="kpi-text">Website booking value, by analyzing stress properties, tracking MoM booking trends, and identifying key revenue bottlenecks.</p>
+      <span class="tag">6 months</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">450+</div>
+      <p class="kpi-text">Onboarded to the Homeowner App by translating business requirements into functional specs and reviewing PRDs and wireframes for owner-facing analytics.</p>
+      <span class="tag">homeowners</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">19.74%</div>
+      <p class="kpi-text">Repeat guest rate, by analyzing guest behavior and campaign performance with the Marketing team on targeted, first-time guest offers.</p>
+      <span class="tag">from 13.41%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">20%</div>
+      <p class="kpi-text">Booking conversion improvement from analyzing promotional pricing and coupon performance across 12+ cohort and A/B tests.</p>
+      <span class="tag">conversion lift</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">12.88% / 17.13%</div>
+      <p class="kpi-text">Revenue growth by partnering with Marketing &amp; Supply on data-driven QoQ business reviews and strategic recommendations.</p>
+      <span class="tag">property / location</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">8 dashboards</div>
+      <p class="kpi-text">Power BI and Metabase dashboards built and maintained for real-time tracking of product and business KPIs.</p>
+      <span class="tag">+60% efficiency</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="fade">
+    <p class="eyebrow">case studies</p>
+    <h2 class="display" style="font-size:clamp(28px,4vw,38px);font-weight:700;margin:20px 0 40px">Two deep dives</h2>
+  </div>
+
+  <div class="proj-grid">
+
+  <div class="proj-card fade">
+  <span class="tag proj-tag">0 → 1 Internal Product</span>
+  <div class="proj-title-row">
+    <h3 class="display proj-title">Homeowner App</h3>
+    <span class="mono proj-sub">ELIVAAS</span>
+  </div>
+  <div class="proj-body">
+    <div><h5 class="mono" style="color:var(--coral)">PROBLEM</h5><p>Homeowners had no visibility into how their properties were actually performing — no view into revenue, occupancy, channel mix, or projected earnings.</p></div>
+    <div><h5 class="mono" style="color:var(--amber)">APPROACH</h5><p>Reviewed PRDs and wireframes and translated business requirements into functional specs for owner-facing analytics, covering revenue, occupancy, channel mix, and projected earnings.</p></div>
+    <div><h5 class="mono" style="color:var(--teal)">OUTCOME</h5><p>450+ homeowners onboarded onto a new analytics-first app, giving them direct, real-time visibility into how their properties are performing.</p></div>
+  </div>
+  <div class="proj-stack">
+    <span class="tag">PRD Review</span><span class="tag">Wireframing</span><span class="tag">Owner-facing Analytics</span><span class="tag">Functional Specs</span>
+  </div>
+</div>
+
+  <div class="proj-card fade">
+    <span class="tag proj-tag">Growth Research</span>
+    <div class="proj-title-row">
+      <h3 class="display proj-title">Repeat Guest Rate Study</h3>
+      <span class="mono proj-sub">ELIVAAS</span>
+    </div>
+    <div class="proj-body">
+      <div><h5 class="mono" style="color:var(--coral)">PROBLEM</h5><p>Repeat guest rate was stuck at 13.41%, with no clear read on why first-time guests weren't coming back or what would actually move them to rebook.</p></div>
+      <div><h5 class="mono" style="color:var(--amber)">APPROACH</h5><p>Analyzed guest behavior and past campaign performance to identify where first-time guests were dropping off, then partnered with the Marketing team to design targeted offers and discounts specifically aimed at converting first-time guests into repeat bookers.</p></div>
+      <div><h5 class="mono" style="color:var(--teal)">OUTCOME</h5><p>Repeat guest rate climbed from 13.41% to 19.74% between January and April, driven by the targeted first-time guest campaigns.</p></div>
+    </div>
+    <div class="proj-stack">
+      <span class="tag">Guest Behavior Analysis</span><span class="tag">Campaign Design</span><span class="tag">Retention Marketing</span><span class="tag">Cross-functional</span>
+    </div>
+  </div>
+
+
+
+  <div class="proj-card fade" style="grid-column:1/-1">
+  <span class="tag proj-tag">Full-Stack Build</span>
+  <div class="proj-title-row">
+    <h3 class="display proj-title">AureoStays — Villa Booking Platform</h3>
+    <span class="mono proj-sub">Personal project — Apr 2026</span>
+  </div>
+  <p style="font-size:14px;line-height:1.7;color:var(--text-mute);margin-top:20px">
+    A full-stack villa booking platform built from scratch, with a normalized PostgreSQL schema and a scalable, transactional booking workflow. Built a Python ETL pipeline on FastAPI and Supabase — using Claude for AI-assisted development — to automate ingestion, transformation, and booking logic while keeping inventory consistent in real time. Includes an integrated analytics dashboard surfacing occupancy, revenue, ADR, RevPAR, and booking trends.
+  </p>
+  <div class="proj-stack" style="margin-top:24px">
+    <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Metabase</span>
+  </div>
+  <div class="proj-links">
+    <a class="btn-ghost" href="https://villa-frontend.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+    <a class="btn-ghost" href="https://github.com/s-keshri/villa-frontend" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="section">
+  <div class="fade">
+    <p class="eyebrow">stack</p>
+    <h2 class="display" style="font-size:clamp(28px,4vw,38px);font-weight:700;margin:20px 0 36px">Tools of the trade</h2>
+  </div>
+  <div class="skills-block">
+    <div class="fade">
+      <div class="mono skill-group-title">BUSINESS ANALYSIS</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Requirement Gathering</span><span class="skill-pill">PRD Review</span><span class="skill-pill">Wireframe Review</span><span class="skill-pill">Process Improvement</span><span class="skill-pill">Root Cause Analysis</span><span class="skill-pill">Stakeholder Management</span>
+      </div>
+    </div>
+    <div class="fade">
+      <div class="mono skill-group-title">DATA &amp; ANALYTICS</div>
+      <div class="skill-pills">
+        <span class="skill-pill">SQL</span><span class="skill-pill">Python</span><span class="skill-pill">Excel</span><span class="skill-pill">Power BI</span><span class="skill-pill">Metabase</span><span class="skill-pill">Mixpanel</span><span class="skill-pill">Funnel Analysis</span><span class="skill-pill">Cohort &amp; Retention Analysis</span><span class="skill-pill">Customer Segmentation</span><span class="skill-pill">TAT Analysis</span>
+      </div>
+    </div>
+    <div class="fade">
+      <div class="mono skill-group-title">TOOLS &amp; AUTOMATION</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Playwright</span><span class="skill-pill">Google Apps Script</span><span class="skill-pill">Claude AI</span><span class="skill-pill">Claude Code</span><span class="skill-pill">MCP Servers</span><span class="skill-pill">JIRA</span><span class="skill-pill">Supabase</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section" style="padding-bottom:0">
+  <div class="card contact-card fade">
+    <p class="eyebrow" style="justify-content:center">let's talk</p>
+    <h2 class="display">Have a business problem worth solving?</h2>
+    <p>Gurgaon, India — open to Business Analyst and product analytics roles.</p>
+    <div class="contact-actions">
+      <a class="btn-primary" href="mailto:shivam.keshri0408@gmail.com">shivam.keshri0408@gmail.com</a>
+      <a class="btn-ghost" href="tel:+919955582518">+91 9955582518</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/shivam-keshri04/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn-ghost" href="https://github.com/s-keshri" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">© 2026 Shivam Keshri</span>
+  <span class="mono">Built with data, shipped with care.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
