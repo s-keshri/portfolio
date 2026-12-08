@@ -3,377 +3,457 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23111110'/><text x='50' y='68' font-family='Georgia,serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>SK</text></svg>">
-<title>Shivam Keshri</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230A0E12'/><text x='50' y='66' font-family='monospace' font-size='40' font-weight='700' fill='%2337D6BC' text-anchor='middle'>SK</text></svg>">
+<title>Shivam Keshri — Business Analyst</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --serif:'DM Serif Display',Georgia,serif;
-    --sans:'DM Sans',system-ui,sans-serif;
-    --ink:#111110;
-    --ink2:#5a5955;
-    --ink3:#9a9893;
-    --line:#e8e6e0;
-    --bg:#fafaf8;
-    --surface:#ffffff;
-    --accent:#1a1a18;
-    --tag-bg:#f0ede6;
-    --tag-ink:#4a4843;
+    --bg:#0A0E12; --surface:#10161D; --surface-2:#171F27; --border:#212B34;
+    --text:#E9EDF1; --text-mute:#8A97A3; --text-faint:#58636D;
+    --teal:#37D6BC; --amber:#F2A83D; --coral:#FF6B5B;
   }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{
+    background:var(--bg); color:var(--text); font-family:'Inter',sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    position:relative; overflow-x:hidden;
+  }
+  .display{font-family:'Space Grotesk',sans-serif}
+  .mono{font-family:'IBM Plex Mono',monospace}
 
-  nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 2rem}
-  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
-  .nav-logo{font-family:var(--serif);font-size:1.15rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-  .nav-links{display:flex;gap:2rem;list-style:none}
-  .nav-links a{font-size:.85rem;font-weight:500;color:var(--ink2);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
-  .nav-links a:hover{color:var(--ink)}
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(to right, #ffffff08 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
 
-  .container{max-width:1100px;margin:0 auto;padding:0 2rem}
-  section{padding:5rem 0}
-  section+section{border-top:1px solid var(--line)}
+ .hero-photo-wrap{
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+  box-shadow: 0 0 0 1px #37D6BC22, 0 20px 60px -20px #000000AA;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 340px;
+}
+.hero-photo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter: grayscale(15%) contrast(1.05) brightness(0.95);
+  display:block;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:48px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo-wrap{display:none}
+}
 
-  #hero{padding:7rem 0 5rem}
-  .hero-grid{display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:center}
-  .hero-eyebrow{font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem}
-  .hero-name{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-bottom:1.2rem}
-  .hero-name em{font-style:italic;color:var(--ink2)}
-  .hero-bio{font-size:1.05rem;color:var(--ink2);line-height:1.75;max-width:480px;margin-bottom:2rem}
-  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.4rem;border-radius:4px;font-family:var(--sans);font-size:.88rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s}
-  .btn-primary{background:var(--ink);color:#fff;border:1px solid var(--ink)}
-  .btn-primary:hover{background:#333}
-  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn-outline:hover{border-color:var(--ink2)}
-  .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
-  .stat-row{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
-  .stat{display:flex;flex-direction:column}
-  .stat-num{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--ink)}
-  .stat-label{font-size:.78rem;color:var(--ink3);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-top:.2rem}
-  .stack-tags{display:flex;flex-wrap:wrap;gap:.5rem}
-  .tag{font-size:.78rem;font-weight:500;background:var(--tag-bg);color:var(--tag-ink);padding:.3rem .75rem;border-radius:3px;letter-spacing:.02em}
-  .avail-row{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--ink2)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0}
+  nav{
+    position:sticky; top:0; z-index:100; backdrop-filter:blur(10px);
+    background:#0A0E12CC; border-bottom:1px solid var(--border);
+  }
+  .nav-inner{max-width:1080px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+  .nav-logo{font-size:13px;color:var(--text);letter-spacing:.02em;text-decoration:none}
+  .nav-logo span{color:var(--teal)}
+  .nav-links{display:flex;gap:26px;list-style:none;overflow-x:auto}
+  .nav-links a{font-size:13px;color:var(--text-mute);text-decoration:none;letter-spacing:.02em;transition:color .2s;white-space:nowrap}
+  .nav-links a:hover{color:var(--teal)}
 
-  .section-header{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:3rem}
-  .section-num{font-size:.8rem;font-weight:500;color:var(--ink3);letter-spacing:.1em}
-  .section-title{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em}
-  .section-line{flex:1;height:1px;background:var(--line)}
+  .section{max-width:1080px;margin:0 auto;padding:96px 32px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:18px;height:1px;background:var(--teal);display:inline-block}
 
-  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-  .project-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.75rem;display:flex;flex-direction:column;gap:1rem;transition:border-color .2s,transform .2s}
-  .project-card:hover{border-color:#bbb;transform:translateY(-2px)}
-  .project-header{display:flex;justify-content:space-between;align-items:flex-start}
-  .project-icon{width:40px;height:40px;border-radius:8px;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-  .project-links{display:flex;gap:.5rem}
-  .icon-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;color:var(--ink2);font-size:.9rem;text-decoration:none;transition:border-color .2s,color .2s}
-  .icon-btn:hover{border-color:var(--ink2);color:var(--ink)}
-  .project-title{font-family:var(--serif);font-size:1.2rem;letter-spacing:-.01em;color:var(--ink)}
-  .project-desc{font-size:.9rem;color:var(--ink2);line-height:1.65;flex:1}
-  .project-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-  .project-tags .tag{font-size:.72rem}
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:translateY(0)}
 
-  .exp-list{display:flex;flex-direction:column;gap:0}
-  .exp-item{display:grid;grid-template-columns:160px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--line)}
-  .exp-item:first-child{padding-top:0}
-  .exp-meta{display:flex;flex-direction:column;gap:.3rem;padding-top:.2rem}
-  .exp-period{font-size:.8rem;font-weight:500;color:var(--ink3);letter-spacing:.04em}
-  .exp-company-badge{display:inline-block;font-size:.78rem;background:var(--tag-bg);color:var(--tag-ink);padding:.2rem .6rem;border-radius:3px;font-weight:500;margin-top:.3rem;width:fit-content}
-  .exp-role{font-family:var(--serif);font-size:1.25rem;letter-spacing:-.01em;margin-bottom:.5rem}
-  .exp-desc{font-size:.9rem;color:var(--ink2);line-height:1.65;margin-bottom:.8rem}
-  .exp-highlights{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-  .exp-highlights li{font-size:.88rem;color:var(--ink2);padding-left:1.2rem;position:relative}
-  .exp-highlights li::before{content:"→";position:absolute;left:0;color:var(--ink3);font-size:.85rem}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px}
 
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
-  .skill-group-title{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem}
-  .skill-items{display:flex;flex-direction:column;gap:.6rem}
-  .skill-row{display:flex;flex-direction:column;gap:.3rem}
-  .skill-name{font-size:.88rem;font-weight:500;color:var(--ink)}
-  .skill-bar-bg{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-  .skill-bar{height:3px;background:var(--ink);border-radius:2px}
+  .btn-primary{
+    background:var(--teal);color:#04211C;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+    letter-spacing:.02em;padding:12px 22px;border-radius:8px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;transition:background .2s ease,transform .2s ease;
+  }
+  .btn-primary:hover{background:#4fe6cc;transform:translateY(-1px)}
+  .btn-ghost{
+    border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;
+    padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
 
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-  .contact-intro{font-family:var(--serif);font-size:1.6rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:1.2rem}
-  .contact-sub{font-size:.95rem;color:var(--ink2);line-height:1.7;margin-bottom:2rem}
-  .contact-links{display:flex;flex-direction:column;gap:.8rem}
-  .contact-link{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--ink2);text-decoration:none;transition:color .2s}
-  .contact-link:hover{color:var(--ink)}
-  .contact-link-icon{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;color:var(--ink2)}
-  .cv-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1.5rem}
-  .cv-box-title{font-family:var(--serif);font-size:1.3rem;letter-spacing:-.01em}
-  .cv-box-desc{font-size:.88rem;color:var(--ink2);line-height:1.65}
-  .cv-preview{background:var(--tag-bg);border-radius:8px;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem}
-  .cv-preview-row{display:flex;justify-content:space-between;font-size:.82rem}
-  .cv-preview-label{color:var(--ink3);font-weight:500}
-  .cv-preview-val{color:var(--ink2)}
+  /* Hero */
+  #hero{padding-top:88px;padding-bottom:64px}
+  .hero-name{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:700;margin:22px 0 20px;letter-spacing:-.02em}
+  .hero-bio{font-size:18px;line-height:1.65;color:var(--text-mute);max-width:640px}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 
-  footer{border-top:1px solid var(--line);padding:2rem 0}
-  .footer-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
-  .footer-copy{font-size:.8rem;color:var(--ink3)}
-  .footer-logo{font-family:var(--serif);font-size:.95rem;color:var(--ink2)}
+  .stats-grid{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .stat-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:border-color .25s,transform .25s}
+  .stat-tile:hover{border-color:#2c3944;transform:translateY(-3px)}
+  .stat-label{font-size:11px;color:var(--text-faint);letter-spacing:.04em;margin-bottom:14px}
+  .stat-row{display:flex;align-items:flex-end;justify-content:space-between}
+  .stat-before{font-size:12px;color:var(--text-faint);text-decoration:line-through;margin-bottom:4px}
+  .stat-after{font-size:26px;font-weight:700;color:var(--teal)}
 
-  @media(max-width:768px){
-    .hero-grid,.contact-grid{grid-template-columns:1fr}
-    .exp-item{grid-template-columns:1fr;gap:.75rem}
-    .hero-card{display:none}
-    .nav-links{gap:1rem}
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:24px}
+  .about-text{font-size:20px;line-height:1.7;color:var(--text)}
+  .about-card{padding:28px}
+  .about-card h4{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+  .about-card .sub{color:var(--text-mute);font-size:14px;margin-top:4px}
+  .about-card .period{color:var(--text-faint);font-size:12.5px;margin-top:6px}
+  .hr{height:1px;background:var(--border);margin:22px 0}
+  .award-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .award-list li{font-size:13.5px;color:var(--text-mute);line-height:1.5;display:flex;gap:8px}
+  .award-list li span{color:var(--amber)}
+
+  /* Impact */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .section-head h2{font-size:clamp(28px,4vw,38px);font-weight:700}
+  .impact-card{margin-top:28px;padding:8px 28px}
+  .kpi-row{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+  .kpi-row:last-child{border-bottom:none}
+  .kpi-metric{font-size:19px;font-weight:600;color:var(--teal)}
+  .kpi-text{font-size:14.5px;line-height:1.6;color:var(--text-mute)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-mute);border:1px solid var(--border);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:40px;transition:border-color .3s}
+.proj-card:hover{border-color:#2c3944}
+.proj-tag{display:inline-block;margin-bottom:18px;color:var(--amber);border-color:#3a3323}
+.proj-title-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.proj-title{font-size:26px;font-weight:700}
+.proj-sub{color:var(--text-faint);font-size:12.5px}
+.proj-body{display:grid;grid-template-columns:1fr;gap:24px;margin-top:26px}
+.proj-body h5{font-size:11px;letter-spacing:.04em;margin-bottom:8px}
+.proj-body p{font-size:14px;line-height:1.65;color:var(--text-mute)}
+.proj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.proj-links{display:flex;gap:12px;margin-top:22px}
+
+  /* Skills */
+  .skills-block{display:flex;flex-direction:column;gap:28px}
+  .skill-group-title{font-size:12px;color:var(--text-faint);letter-spacing:.04em;margin-bottom:12px}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:9px}
+  .skill-pill{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:7px 13px;border-radius:8px;transition:border-color .2s,color .2s}
+  .skill-pill:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* Contact */
+  .contact-card{padding:56px 40px;text-align:center}
+  .contact-card h2{font-size:clamp(30px,5vw,44px);font-weight:700;margin:20px 0 16px}
+  .contact-card p{color:var(--text-mute);font-size:15.5px;max-width:460px;margin:0 auto 32px}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{display:flex;justify-content:space-between;margin-top:48px;flex-wrap:wrap;gap:12px;max-width:1080px;padding:0 32px 64px;margin-left:auto;margin-right:auto}
+  footer span{font-size:12px;color:var(--text-faint)}
+
+  @media(max-width:640px){
+    .section{padding:64px 20px}
+    .proj-card{padding:24px}
+    .about-grid{grid-template-columns:1fr}
+    .kpi-row{grid-template-columns:1fr;gap:6px}
+    .proj-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
+<div class="grid-bg"></div>
 
 <nav>
   <div class="nav-inner">
-    <a class="nav-logo" href="#hero">SK</a>
+    <a class="nav-logo" href="#hero">SK<span>/</span>portfolio</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#impact">Impact</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div id="about">
-        <p class="hero-eyebrow">Business Analyst · Aspiring Data Engineer · Open to Opportunities</p>
-        <h1 class="hero-name">Shivam<br>Keshri</h1>
-        <p class="hero-bio">I build robust data pipelines and scalable infrastructure that turns raw, messy data into reliable insights. Specialising in distributed processing, workflow orchestration, and modern data stack tooling.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View Projects</a>
-          <a class="btn btn-outline" href="#contact">Download CV</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="stat-row">
-          <div class="stat"><span class="stat-num">1+</span><span class="stat-label">Years Exp.</span></div>
-          <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Pipelines Built</span></div>
-          <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Projects</span></div>
-        </div>
-        <div>
-          <p style="font-size:.78rem;font-weight:500;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem">Core Stack</p>
-          <div class="stack-tags">
-            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Apache Spark</span>
-            <span class="tag">Airflow</span><span class="tag">dbt</span><span class="tag">Kafka</span><span class="tag">AWS</span>
-          </div>
-        </div>
-        <div class="avail-row"><span class="dot"></span><span>Available for new roles</span></div>
-      </div>
+<section id="hero" class="section">
+<div class="hero-grid">
+  <div class="fade in">
+    <p class="eyebrow">business analyst — analytics &amp; automation</p>
+    <h1 class="display hero-name">Shivam Keshri</h1>
+    <p class="hero-bio">I turn messy operational data into business decisions. Business Analyst across e-commerce and travel-tech, working with SQL, Python and Power BI to fix bottlenecks and automate reporting.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:shivam.keshri0408@gmail.com">Get in touch →</a>
+      <a class="btn-ghost" href="#projects">View case studies</a>
     </div>
   </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2 class="section-title">Projects</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card">
-  <div class="project-header">
-    <div class="project-icon">🏠</div>
-    <div class="project-links">
-      <a class="icon-btn" href="https://github.com/s-keshri/villa-frontend" title="GitHub">⌥</a>
-      <a class="icon-btn" href="https://villa-frontend.vercel.app" title="Live">↗</a>
-    </div>
-  </div>
-  <div class="project-title">AureoStays — Villa Booking Platform</div>
-  <p class="project-desc">Built a production-grade ETL pipeline where every guest booking flows through a FastAPI backend into a PostgreSQL database with atomic transactions. Designed a 4-table schema with price snapshotting and inventory-based availability tracking. Includes a live analytics dashboard showing real-time revenue and occupancy data.</p>
-  <div class="project-tags">
-    <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Metabase</span><span class="tag">Vercel</span><span class="tag">Render</span>
+  <div class="hero-photo-wrap fade in">
+    <img src="photo.jpeg" alt="Shivam Keshri" />
   </div>
 </div>
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🏗</div>
-          <div class="project-links">
-            <a class="icon-btn" href="https://github.com/s-keshri" title="GitHub">⌥</a>
-            <a class="icon-btn" href="#" title="Live">↗</a>
-          </div>
-        </div>
-        <div class="project-title">Data Lakehouse on AWS</div>
-        <p class="project-desc">Designed and implemented a lakehouse architecture using S3, Glue, and Athena. Replaced legacy DWH — cut query costs by 60% and improved data freshness to near real-time.</p>
-        <div class="project-tags">
-          <span class="tag">AWS S3</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">Python</span><span class="tag">Terraform</span>
-        </div>
+
+  <div class="stats-grid">
+    <div class="stat-tile fade">
+      <div class="mono stat-label">OCCUPANCY</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">43.51%</div><div class="display stat-after">61.32%</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,26 16.8,22 33.6,17 50.4,12 67.2,8 84,3" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="3" r="2.5" fill="#37D6BC"/></svg>
       </div>
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🔁</div>
-          <div class="project-links">
-            <a class="icon-btn" href="https://github.com/s-keshri" title="GitHub">⌥</a>
-            <a class="icon-btn" href="#" title="Live">↗</a>
-          </div>
-        </div>
-        <div class="project-title">dbt Data Mart Framework</div>
-        <p class="project-desc">Built a modular dbt project (300+ models) covering staging, intermediate, and mart layers. Introduced testing, documentation, and CI/CD using GitHub Actions.</p>
-        <div class="project-tags">
-          <span class="tag">dbt</span><span class="tag">Snowflake</span><span class="tag">SQL</span><span class="tag">GitHub Actions</span>
-        </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">WEBSITE BOOKING VALUE</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">1x</div><div class="display stat-after">4.6x</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,27 16.8,20 33.6,14 50.4,9 67.2,5 84,3" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="3" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">DELIVERY TAT (SV ORDERS)</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">5.8 days</div><div class="display stat-after">4.5 days</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,3 21,9 42,15 63,21 84,26" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="26" r="2.5" fill="#37D6BC"/></svg>
+      </div>
+    </div>
+    <div class="stat-tile fade">
+      <div class="mono stat-label">DELIVERY BREACH RATE</div>
+      <div class="stat-row">
+        <div><div class="mono stat-before">6.3%</div><div class="display stat-after">3.2%</div></div>
+        <svg width="84" height="30" viewBox="0 0 84 30"><polyline points="0,3 21,9 42,15 63,21 84,26" stroke="#37D6BC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="26" r="2.5" fill="#37D6BC"/></svg>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Experience</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="exp-list">
-      <div class="exp-item">
-        <div class="exp-meta">
-          <span class="exp-period">Aug 2025 — Present</span>
-          <span class="exp-company-badge">ELIVAAS</span>
-        </div>
-        <div class="exp-body">
-          <div class="exp-role">Business Analyst</div>
-          <p class="exp-desc">Building and optimizing data workflows to support scalable reporting, operational analytics, and business intelligence initiatives.</p>
-          <ul class="exp-highlights">
-            <li>Automated 10+ reporting workflows, reducing manual reporting effort by 60% and improving data accuracy</li>
-            <li>Designed and maintained structured datasets tracking 50+ business KPIs across sales, operations, and customer engagement</li>
-            <li>Collaborated with 3 cross-functional teams to streamline data processes, enabling 30% faster business reporting and decision-making</li>
-          </ul>
-        </div>
+<section id="about" class="section">
+  <div class="fade">
+    <p class="eyebrow">about</p>
+    <div class="about-grid">
+      <p class="about-text">I sit where business and data meet. At Lenskart, I work on delivery turnaround, dispatch rates and reporting automation. Before that, at ELIVAAS, I worked on occupancy, repeat guests and the Homeowner App.</p>
+      <div class="card about-card">
+        <div class="mono skill-group-title">EDUCATION</div>
+        <h4>National Institute of Technology (NIT), Jaipur</h4>
+        <div class="sub">B.Tech, Electrical Engineering</div>
+        <div class="mono period">Dec '21 — Jun '25</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="education">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Education</h2>
-      <div class="section-line"></div>
+<section id="impact" class="section">
+  <div class="fade">
+    <p class="eyebrow">impact log — lenskart</p>
+    <div class="section-head">
+      <h2 class="display">Business Analyst</h2>
+      <span class="mono" style="color:var(--text-faint);font-size:13px">Sep '26 — Present</span>
     </div>
-    <div class="exp-list">
-      <div class="exp-item">
-        <div class="exp-meta">
-          <span class="exp-period">2021 — 2025</span>
-          <span class="exp-company-badge">NIT Jaipur</span>
-        </div>
-        <div class="exp-body">
-          <div class="exp-role">Bachelor's of Technology  — Electrical Engineering</div>
-          <p class="exp-desc">National Institute of Technology, Jaipur. Graduated with a degree in Electrical Engineering with a focus on data-driven systems and programming.</p>
-          <ul class="exp-highlights">
-            <li>Developed strong foundations in mathematics, statistics, and programming</li>
-            <li>Built data analysis projects using Python during coursework</li>
-          </ul>
-        </div>
+  </div>
+
+  <div class="card impact-card fade">
+    <div class="kpi-row">
+      <div class="mono kpi-metric">22.4%</div>
+      <p class="kpi-text">Lower nation-wide delivery TAT for Single Vision eyewear orders, through bottleneck analysis and order fulfilment optimisation.</p>
+      <span class="tag">5.8 → 4.5 days</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">3.2%</div>
+      <p class="kpi-text">Delivery breach rate for Bifocal and Progressive specs, through TAT analysis and delay-pattern identification.</p>
+      <span class="tag">from 6.3%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">98% / 99%</div>
+      <p class="kpi-text">Priority 1 and 2 order dispatch rates, through process-level TAT analysis and prioritising delayed orders.</p>
+      <span class="tag">from 87% / 91%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">15+ reports</div>
+      <p class="kpi-text">Daily and weekly reports automated across email and Slack using Python (Playwright).</p>
+      <span class="tag">~50% less effort</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">5+ dashboards</div>
+      <p class="kpi-text">Python dashboards built and deployed, with Claude AI connected to databases via MCP servers.</p>
+      <span class="tag">MCP</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">4–8 hrs</div>
+      <p class="kpi-text">Saved by building a WhatsApp reporting bot connecting Google Sheets to the WhatsApp API.</p>
+      <span class="tag">per week</span>
+    </div>
+  </div>
+
+<div class="fade" style="margin-top:56px">
+    <p class="eyebrow">impact log — elivaas</p>
+    <div class="section-head">
+      <h2 class="display">Business Analyst</h2>
+      <span class="mono" style="color:var(--text-faint);font-size:13px">Aug '25 — Sep '26</span>
+    </div>
+  </div>
+
+  <div class="card impact-card fade">
+    <div class="kpi-row">
+      <div class="mono kpi-metric">61.32% / 78.45%</div>
+<p class="kpi-text">Occupancy in Maharashtra (43.51% → 61.32%) and South India (58.41% → 78.45%) via location-level analysis and pricing interventions with the Pricing team.</p>
+<span class="tag">+17.8pp / +20.0pp</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">4.6x</div>
+      <p class="kpi-text">Website booking value, by analyzing stress properties, tracking MoM booking trends, and identifying key revenue bottlenecks.</p>
+      <span class="tag">6 months</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">450+</div>
+      <p class="kpi-text">Onboarded to the Homeowner App by translating business requirements into functional specs and reviewing PRDs and wireframes for owner-facing analytics.</p>
+      <span class="tag">homeowners</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">19.74%</div>
+      <p class="kpi-text">Repeat guest rate, by analyzing guest behavior and campaign performance with the Marketing team on targeted, first-time guest offers.</p>
+      <span class="tag">from 13.41%</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">20%</div>
+      <p class="kpi-text">Booking conversion improvement from analyzing promotional pricing and coupon performance across 12+ cohort and A/B tests.</p>
+      <span class="tag">conversion lift</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">12.88% / 17.13%</div>
+      <p class="kpi-text">Revenue growth by partnering with Marketing &amp; Supply on data-driven QoQ business reviews and strategic recommendations.</p>
+      <span class="tag">property / location</span>
+    </div>
+    <div class="kpi-row">
+      <div class="mono kpi-metric">8 dashboards</div>
+      <p class="kpi-text">Power BI and Metabase dashboards built and maintained for real-time tracking of product and business KPIs.</p>
+      <span class="tag">+60% efficiency</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="fade">
+    <p class="eyebrow">case studies</p>
+    <h2 class="display" style="font-size:clamp(28px,4vw,38px);font-weight:700;margin:20px 0 40px">Two deep dives</h2>
+  </div>
+
+  <div class="proj-grid">
+
+  <div class="proj-card fade">
+  <span class="tag proj-tag">0 → 1 Internal Product</span>
+  <div class="proj-title-row">
+    <h3 class="display proj-title">Homeowner App</h3>
+    <span class="mono proj-sub">ELIVAAS</span>
+  </div>
+  <div class="proj-body">
+    <div><h5 class="mono" style="color:var(--coral)">PROBLEM</h5><p>Homeowners had no visibility into how their properties were actually performing — no view into revenue, occupancy, channel mix, or projected earnings.</p></div>
+    <div><h5 class="mono" style="color:var(--amber)">APPROACH</h5><p>Reviewed PRDs and wireframes and translated business requirements into functional specs for owner-facing analytics, covering revenue, occupancy, channel mix, and projected earnings.</p></div>
+    <div><h5 class="mono" style="color:var(--teal)">OUTCOME</h5><p>450+ homeowners onboarded onto a new analytics-first app, giving them direct, real-time visibility into how their properties are performing.</p></div>
+  </div>
+  <div class="proj-stack">
+    <span class="tag">PRD Review</span><span class="tag">Wireframing</span><span class="tag">Owner-facing Analytics</span><span class="tag">Functional Specs</span>
+  </div>
+</div>
+
+  <div class="proj-card fade">
+    <span class="tag proj-tag">Growth Research</span>
+    <div class="proj-title-row">
+      <h3 class="display proj-title">Repeat Guest Rate Study</h3>
+      <span class="mono proj-sub">ELIVAAS</span>
+    </div>
+    <div class="proj-body">
+      <div><h5 class="mono" style="color:var(--coral)">PROBLEM</h5><p>Repeat guest rate was stuck at 13.41%, with no clear read on why first-time guests weren't coming back or what would actually move them to rebook.</p></div>
+      <div><h5 class="mono" style="color:var(--amber)">APPROACH</h5><p>Analyzed guest behavior and past campaign performance to identify where first-time guests were dropping off, then partnered with the Marketing team to design targeted offers and discounts specifically aimed at converting first-time guests into repeat bookers.</p></div>
+      <div><h5 class="mono" style="color:var(--teal)">OUTCOME</h5><p>Repeat guest rate climbed from 13.41% to 19.74% between January and April, driven by the targeted first-time guest campaigns.</p></div>
+    </div>
+    <div class="proj-stack">
+      <span class="tag">Guest Behavior Analysis</span><span class="tag">Campaign Design</span><span class="tag">Retention Marketing</span><span class="tag">Cross-functional</span>
+    </div>
+  </div>
+
+
+
+  <div class="proj-card fade" style="grid-column:1/-1">
+  <span class="tag proj-tag">Full-Stack Build</span>
+  <div class="proj-title-row">
+    <h3 class="display proj-title">AureoStays — Villa Booking Platform</h3>
+    <span class="mono proj-sub">Personal project — Apr 2026</span>
+  </div>
+  <p style="font-size:14px;line-height:1.7;color:var(--text-mute);margin-top:20px">
+    A full-stack villa booking platform built from scratch, with a normalized PostgreSQL schema and a scalable, transactional booking workflow. Built a Python ETL pipeline on FastAPI and Supabase — using Claude for AI-assisted development — to automate ingestion, transformation, and booking logic while keeping inventory consistent in real time. Includes an integrated analytics dashboard surfacing occupancy, revenue, ADR, RevPAR, and booking trends.
+  </p>
+  <div class="proj-stack" style="margin-top:24px">
+    <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Metabase</span>
+  </div>
+  <div class="proj-links">
+    <a class="btn-ghost" href="https://villa-frontend.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+    <a class="btn-ghost" href="https://github.com/s-keshri/villa-frontend" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="section">
+  <div class="fade">
+    <p class="eyebrow">stack</p>
+    <h2 class="display" style="font-size:clamp(28px,4vw,38px);font-weight:700;margin:20px 0 36px">Tools of the trade</h2>
+  </div>
+  <div class="skills-block">
+    <div class="fade">
+      <div class="mono skill-group-title">BUSINESS ANALYSIS</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Requirement Gathering</span><span class="skill-pill">PRD Review</span><span class="skill-pill">Wireframe Review</span><span class="skill-pill">Process Improvement</span><span class="skill-pill">Root Cause Analysis</span><span class="skill-pill">Stakeholder Management</span>
+      </div>
+    </div>
+    <div class="fade">
+      <div class="mono skill-group-title">DATA &amp; ANALYTICS</div>
+      <div class="skill-pills">
+        <span class="skill-pill">SQL</span><span class="skill-pill">Python</span><span class="skill-pill">Excel</span><span class="skill-pill">Power BI</span><span class="skill-pill">Metabase</span><span class="skill-pill">Mixpanel</span><span class="skill-pill">Funnel Analysis</span><span class="skill-pill">Cohort &amp; Retention Analysis</span><span class="skill-pill">Customer Segmentation</span><span class="skill-pill">TAT Analysis</span>
+      </div>
+    </div>
+    <div class="fade">
+      <div class="mono skill-group-title">TOOLS &amp; AUTOMATION</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Playwright</span><span class="skill-pill">Google Apps Script</span><span class="skill-pill">Claude AI</span><span class="skill-pill">Claude Code</span><span class="skill-pill">MCP Servers</span><span class="skill-pill">JIRA</span><span class="skill-pill">Supabase</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="skills">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Skills</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-title">Languages</div>
-        <div class="skill-items">
-          <div class="skill-row"><div class="skill-name">Python</div><div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">SQL</div><div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Bash / Shell</div><div class="skill-bar-bg"><div class="skill-bar" style="width:70%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Scala</div><div class="skill-bar-bg"><div class="skill-bar" style="width:55%"></div></div></div>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Data Processing</div>
-        <div class="skill-items">
-          <div class="skill-row"><div class="skill-name">Apache Spark</div><div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Apache Kafka</div><div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Airflow</div><div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">dbt</div><div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div></div>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Cloud & Infra</div>
-        <div class="skill-items">
-          <div class="skill-row"><div class="skill-name">AWS (S3, Glue, Athena)</div><div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Docker / Kubernetes</div><div class="skill-bar-bg"><div class="skill-bar" style="width:70%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Terraform</div><div class="skill-bar-bg"><div class="skill-bar" style="width:65%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">GitHub Actions / CI</div><div class="skill-bar-bg"><div class="skill-bar" style="width:78%"></div></div></div>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Databases</div>
-        <div class="skill-items">
-          <div class="skill-row"><div class="skill-name">Snowflake</div><div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">PostgreSQL</div><div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">BigQuery</div><div class="skill-bar-bg"><div class="skill-bar" style="width:72%"></div></div></div>
-          <div class="skill-row"><div class="skill-name">Redis</div><div class="skill-bar-bg"><div class="skill-bar" style="width:60%"></div></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Contact</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="contact-grid">
-      <div>
-        <p class="contact-intro">Let's build something great together.</p>
-        <p class="contact-sub">I'm open to full-time roles, freelance data projects, and interesting collaborations. Drop me a message or connect on LinkedIn.</p>
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:shivam.keshri0408@gmail.com">
-            <div class="contact-link-icon">✉</div>
-            shivam.keshri0408@gmail.com
-          </a>
-          <a class="contact-link" href="https://www.linkedin.com/in/shivam-keshri04/" target="_blank">
-            <div class="contact-link-icon">in</div>
-            linkedin.com/in/shivam-keshri04
-          </a>
-          <a class="contact-link" href="https://github.com/s-keshri" target="_blank">
-            <div class="contact-link-icon">⌥</div>
-            github.com/s-keshri
-          </a>
-        </div>
-      </div>
-      <div class="cv-box">
-        <div class="cv-box-title">Curriculum Vitae</div>
-        <p class="cv-box-desc">Download my full CV with detailed work history, education, certifications, and references.</p>
-        <div class="cv-preview">
-          <div class="cv-preview-row"><span class="cv-preview-label">Name</span><span class="cv-preview-val">Shivam Keshri</span></div>
-          <div class="cv-preview-row"><span class="cv-preview-label">Role</span><span class="cv-preview-val">Business Analyst</span></div>
-          <div class="cv-preview-row"><span class="cv-preview-label">Experience</span><span class="cv-preview-val">1+ Year</span></div>
-          <div class="cv-preview-row"><span class="cv-preview-label">Format</span><span class="cv-preview-val">PDF · 1 page</span></div>
-        </div>
-        <a class="btn btn-primary" href="/shivam-cv-2026.pdf" style="justify-content:center">↓ Download CV (PDF)</a>
-      </div>
+<section id="contact" class="section" style="padding-bottom:0">
+  <div class="card contact-card fade">
+    <p class="eyebrow" style="justify-content:center">let's talk</p>
+    <h2 class="display">Have a business problem worth solving?</h2>
+    <p>Gurgaon, India — open to Business Analyst and product analytics roles.</p>
+    <div class="contact-actions">
+      <a class="btn-primary" href="mailto:shivam.keshri0408@gmail.com">shivam.keshri0408@gmail.com</a>
+      <a class="btn-ghost" href="tel:+919955582518">+91 9955582518</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/shivam-keshri04/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn-ghost" href="https://github.com/s-keshri" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-inner">
-    <span class="footer-logo">Shivam Keshri</span>
-    <span class="footer-copy">© 2026 · Built with care</span>
-  </div>
+  <span class="mono">© 2026 Shivam Keshri</span>
+  <span class="mono">Built with data, shipped with care.</span>
 </footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
